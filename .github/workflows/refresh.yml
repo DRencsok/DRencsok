@@ -1,0 +1,50 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/sawgraph.py
+      - scripts/pixelfont.py
+      - scripts/osslog.py
+      - .github/workflows/refresh.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Draw contribution calendar
+        run: python scripts/sawgraph.py "${{ github.repository_owner }}" assets/sawgraph.svg
+
+      - name: Update open-source log
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/osslog.py "${{ github.repository_owner }}" README.md
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/sawgraph.svg README.md; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sawgraph.svg README.md
+          git commit -m "Refresh saw graph and open-source log"
+          git push
