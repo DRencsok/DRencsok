@@ -75,5 +75,3 @@ No pull requests to other projects yet. The first one is planned for [IfcOpenShe
 <!-- Link the CS50 rows to the certificates, e.g. [CS50x: Introduction to Computer Science](https://cs50.harvard.edu/certificates/...) -->
 
 <img src="assets/sawgraph.svg" width="800" alt="Contribution calendar drawn as timber, with a pixel saw blade cutting through it">
-
-<sub>Redrawn every day by [a small Python script in this repo](scripts/sawgraph.py) and a GitHub Action. No third-party service.</sub>
