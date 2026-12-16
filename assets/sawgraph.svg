@@ -231,6 +231,7 @@
 <rect x="720" y="100" width="11" height="11" fill="#AB5236"><title>2026-11-25: 1</title><animate attributeName="fill" dur="8.00s" repeatCount="indefinite" calcMode="discrete" values="#AB5236;#5F574F" keyTimes="0;0.6488"/></rect>
 <rect x="734" y="100" width="11" height="11" fill="#AB5236"><title>2026-12-02: 3</title><animate attributeName="fill" dur="8.00s" repeatCount="indefinite" calcMode="discrete" values="#AB5236;#5F574F" keyTimes="0;0.6607"/></rect>
 <rect x="748" y="100" width="11" height="11" fill="#AB5236"><title>2026-12-09: 2</title><animate attributeName="fill" dur="8.00s" repeatCount="indefinite" calcMode="discrete" values="#AB5236;#5F574F" keyTimes="0;0.6727"/></rect>
+<rect x="762" y="100" width="11" height="11" fill="#1D2B53"><title>2026-12-16: 0</title></rect>
 <rect x="34" y="114" width="11" height="11" fill="#1D2B53"><title>2025-12-18: 0</title></rect>
 <rect x="48" y="114" width="11" height="11" fill="#1D2B53"><title>2025-12-25: 0</title></rect>
 <rect x="62" y="114" width="11" height="11" fill="#1D2B53"><title>2026-01-01: 0</title></rect>
